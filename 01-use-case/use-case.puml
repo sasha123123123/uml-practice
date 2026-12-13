@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor Клієнт
+actor Адміністратор
+rectangle "Бронювання квитків у кінотеатрі" {
+  usecase "Вхід у систему" as UC1
+  usecase "Перегляд сеансів" as UC2
+  usecase "Бронювання квитка" as UC3
+  usecase "Оплата" as UC4
+  usecase "Перевірка картки" as UC5
+  usecase "Скасування бронювання" as UC6
+  usecase "Керування сеансами" as UC7
+  usecase "Застосувати знижку" as UC8
+}
+Клієнт --> UC1
+Клієнт --> UC2
+Клієнт --> UC3
+Клієнт --> UC6
+Адміністратор --> UC1
+Адміністратор --> UC7
+UC3 ..> UC4 : <<include>>
+UC4 ..> UC5 : <<include>>
+UC8 ..> UC4 : <<extend>>
+@enduml

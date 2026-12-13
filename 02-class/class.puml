@@ -1,0 +1,34 @@
+@startuml
+class Reader {
+  -id: int
+  -name: String
+  -email: String
+  +borrowBook(b: Book)
+}
+class Book {
+  -isbn: String
+  -title: String
+  -author: String
+  +isAvailable(): bool
+}
+class Loan {
+  -loanDate: Date
+  -dueDate: Date
+  -returned: bool
+  +close()
+}
+class Librarian {
+  -id: int
+  -name: String
+  +addBook(b: Book)
+  +removeBook(b: Book)
+}
+class Catalog {
+  -books: List<Book>
+  +search(title): Book
+}
+Reader "1" -- "1..*" Loan : association
+Book "1" -- "1..*" Loan : association
+Librarian "1" --> "*" Book : керує каталогом
+Catalog o-- "*" Book : aggregation
+@enduml

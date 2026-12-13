@@ -1,0 +1,13 @@
+@startuml
+component [Web Client] as WC
+component [Backend API] as API
+database "Database" as DB
+component [Payment Service] as PAY
+component [Notification Service] as NOT
+WC --> API : REST/HTTP (замовлення)
+API --> DB : SQL (збереження даних)
+API --> PAY : IPayment (оплата)
+PAY ..> API : статус оплати
+API --> NOT : INotify (сповіщення)
+NOT --> WC : email/push статус
+@enduml
